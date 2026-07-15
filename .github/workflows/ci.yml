@@ -11,4 +11,3 @@ jobs:
     uses: amanhammadK/nxm-ci-templates/.github/workflows/python-ci.yml@main
     with:
       python-version: "3.12"
-      test-script: "test"
