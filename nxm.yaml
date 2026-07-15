@@ -1,35 +1,48 @@
-# yaml-language-server: $schema=https://nxm.io/schemas/manifest-v1.json
-name: code-review-agent
-version: 2.0.0
-type: mcp-server
-description: >-
-  LLM-powered code review MCP server. Reviews code diffs, patches, and GitHub pull requests using AI.
-  Returns overall score (0-100), verdict (Approved/Changes Requested/Blocked), detailed issues with
-  severity/category/line numbers, positives, and summary. Supports batch review. LiteLLM proxy compatible.
-author: Aman Hammad
-license: MIT
-tags:
-  - mcp
-  - code-review
-  - llm
-  - ai
-  - pr-review
-  - github
-  - static-analysis
+schema_version: "3.0"
+id: "nxm.mcp.code-review"
+name: "Code Review Agent"
+version: "2.0.0"
+type: "mcp"
+description: "AI-powered code review MCP server. Reviews diffs, patches, and GitHub pull requests across 5 dimensions (correctness, security, performance, maintainability, style). Each issue graded critical/major/minor/nitpick with line-level annotations and fix suggestions. Returns overall score (0-100), verdict (Approved/Changes Requested/Blocked), and effort estimation. Supports batch review and GitHub PR integration."
+
+marketplace:
+  enabled: true
+  pricing:
+    currency: "USDC"
+    amount: 49.00
+    model: "one-time"
+  tags:
+    - "code-review"
+    - "devtools"
+    - "ai-agent"
+    - "mcp"
+    - "pr-review"
+    - "github"
+  min_reputation_tier: 1
+
 runtime:
-  type: node
-  entrypoint: index.js
-  env:
-    - OPENAI_API_KEY
-    - LITELLM_BASE_URL
-    - LITELLM_API_KEY
-    - LLM_MODEL
-    - GITHUB_TOKEN
-capabilities:
-  tools:
-    - review_code
-    - review_pr
-    - review_batch
-repository:
-  type: github
-  url: https://github.com/amanhammadK/code-review-agent
+  language: "node"
+  version: ">=20"
+  entrypoint: "node index.js"
+  port: 3100
+  docker:
+    file: "./Dockerfile"
+  resources:
+    cpu: "500m"
+    memory: "256Mi"
+
+dependencies:
+  sdk:
+    name: "@nxm/sdk"
+    version: "^1.0.0"
+  external_apis:
+    - name: "openai-compatible"
+      optional: false
+    - name: "github-api"
+      optional: true
+
+security:
+  vault_policies:
+    - "nxm-agent-base"
+  entitlements:
+    - "network:outbound"
