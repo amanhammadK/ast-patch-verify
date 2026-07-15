@@ -4,3 +4,7 @@ python-dotenv
 duckduckgo-search
 wikipedia
 langchain-community
+openai>=1.0.0
+pydantic>=2.0.0
+pytest>=7.0.0
+pytest-asyncio>=0.21.0
