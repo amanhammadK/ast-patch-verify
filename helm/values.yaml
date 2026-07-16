@@ -1,0 +1,36 @@
+replicaCount: 2
+
+image:
+  repository: ghcr.io/amanhammadk/code-review-agent
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 3000
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 8
+  targetCPUUtilizationPercentage: 70
+
+configMap:
+  enabled: true
+  data:
+    NODE_ENV: production
+    PORT: "3000"
+    LOG_LEVEL: info
+serviceAccount:
+  create: true
+  automount: true
+  annotations: {}
+  name: ""

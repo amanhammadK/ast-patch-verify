@@ -1,0 +1,6 @@
+apiVersion: v2
+name: code-review-agent
+description: Automates code review by analyzing pull requests for code quality and best practices
+type: application
+version: 0.1.0
+appVersion: "2.0.0"
