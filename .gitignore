@@ -1,8 +1,15 @@
-node_modules/
-.env
-coverage/
-dist/
-build/
 __pycache__/
-*.pyc
-# ci-trigger
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+.env
